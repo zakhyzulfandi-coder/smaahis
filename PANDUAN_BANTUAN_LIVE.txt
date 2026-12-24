@@ -1,0 +1,51 @@
+SISFO SMA AHIS — BANTUAN LIVE
+
+PASANG
+1. Unggah isi ZIP ini ke root repository smaahis. URL Apps Script yang sudah
+   terpasang di config.js dipertahankan. Tidak perlu mengubah Code.gs.
+2. Tunggu deployment GitHub Pages atau Vercel selesai.
+3. Buka /bantuan-live.html di alamat wrapper SMA; jika alamat yang biasa
+   digunakan adalah smaahis.vercel.app, gunakan
+   https://smaahis.vercel.app/bantuan-live.html setelah deployment berhasil.
+   Alternatif GitHub Pages: /smaahis/bantuan-live.html.
+4. Halaman ini terpisah dari halaman lokasi dan tidak mengubah alur absensi,
+   jurnal, login, atau akses lokasi SISFO.
+
+PENERIMA VIDEO
+1. Buka halaman Bantuan Live dan pilih Penerima video.
+2. Tekan Buat permintaan sesi. Salin kode permintaan dan kirim kepada
+   pengguna yang setuju melalui percakapan pribadi.
+3. Setelah pengguna mengirimkan kode balasan, tempel kode tersebut dan
+   tekan Hubungkan sesi.
+4. Tunggu pengguna mengaktifkan sendiri kameranya.
+
+PENGGUNA YANG BERBAGI
+1. Buka halaman Bantuan Live, pilih Berbagi kamera.
+2. Tempel kode permintaan dari penerima yang dikenal. Tekan Terima
+   permintaan sesi. Kamera masih mati.
+3. Salin kode balasan dan kirim kepada penerima. Kembali ke halaman ini.
+4. Setelah terhubung, centang persetujuan dan tekan Mulai berbagi kamera.
+   Jika browser bertanya, izinkan kamera. Video lokal dan indikator aktif
+   akan tampil. Tidak ada akses mikrofon atau geolocation pada halaman ini.
+5. Tombol Akhiri sesi menghentikan kamera. Menutup halaman, kehilangan
+   koneksi, membatalkan persetujuan, berpindah dari halaman saat berbagi,
+   atau waktu sesi habis juga menghentikan kamera.
+
+BATASAN
+- Tidak mengakses kamera secara diam-diam dan tidak menyediakan standby
+  atau pemantauan kamera perangkat pengguna selama 24 jam.
+- Tidak menggunakan identitas, PIN maupun riwayat lokasi SISFO untuk
+  memasangkan perangkat. Kode adalah kredensial sesi: jangan dipublikasikan.
+  Kepercayaan identitas penerima bergantung pada percakapan pribadi tempat
+  kode ditukarkan. Kode kadaluwarsa dalam maksimal 10 menit.
+- Pertukaran kode dilakukan manual. Tidak ada server signaling terpisah.
+- WebRTC mengirimkan video terenkripsi antarperangkat. STUN Google dipakai
+  untuk membantu pembentukan koneksi; metadata jaringan dapat terlihat
+  oleh layanan STUN dan pihak yang dipasangkan. Halaman ini tidak menyimpan
+  video, audio, lokasi atau kode sesi dalam database.
+- Tidak memiliki TURN server. Sebagian jaringan seluler atau kantor yang
+  ketat mungkin gagal membentuk koneksi. Coba browser HTTPS dan jaringan
+  berbeda. Jika Android WebView menolak izin kamera, gunakan Chrome.
+- Jangan bagikan video pribadi atau siswa tanpa izin yang tepat.
+- Penerima dapat menghentikan sesi; tidak ada perintah yang dapat
+  menyalakan kamera pengguna tanpa tindakan langsung pengguna.

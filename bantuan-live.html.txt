@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f1f3f5">
+  <title>Bantuan Live | SISFO SMA AHIS</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <style>
+    :root{color-scheme:light;--ink:#17212e;--muted:#5c6878;--line:#dfe4ea;--brand:#263648;--accent:#176547;--bg:#f1f3f5}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{max-width:1090px;margin:auto;padding:28px 20px 48px}
+    header{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+    header img{width:44px;height:44px;object-fit:contain;border-radius:10px}
+    header strong{display:block;letter-spacing:-.3px;font-size:15px}header span{color:var(--muted);font-size:12px}
+    header a{margin-left:auto;color:var(--ink);font-size:13px;text-decoration:none;font-weight:650}
+    h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.3px;line-height:1.15;margin:0 0 8px}
+    .intro{color:var(--muted);margin:0 0 22px;max-width:680px}
+    .notice{display:flex;gap:10px;padding:12px 14px;border:1px solid #c9ddcf;border-radius:12px;background:#eef7f1;color:#225b40;font-size:13px;margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 7px 24px #14243c08;min-width:0}
+    h2{font-size:17px;margin:0 0 6px;letter-spacing:-.4px}p{margin:0 0 12px}
+    .muted{color:var(--muted);font-size:13px}.small{font-size:12px}
+    .roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 20px}
+    button,a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid transparent;border-radius:10px;cursor:pointer;padding:10px 14px;font:650 14px system-ui;text-decoration:none;text-align:center;transition:background .15s}
+    button.primary{background:var(--brand);color:#fff}button.green{background:var(--accent);color:#fff}
+    button.secondary,a.btn{background:#fff;color:var(--ink);border-color:var(--line)}
+    button.danger{background:#a92532;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
+    button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #7ea9d8;outline-offset:2px}
+    .roles button[aria-pressed="true"]{background:#263648;color:#fff;border-color:#263648}
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+    label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+    textarea{width:100%;min-height:88px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
+    textarea[readonly]{background:#f6f7f8}
+    .agree{display:flex;gap:9px;align-items:flex-start;font-weight:500;margin:15px 0;color:var(--ink)}
+    .agree input{width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:var(--accent)}
+    .stage{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+    .statusrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+    .pill{display:inline-flex;align-items:center;gap:6px;background:#f1f3f5;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;color:#546274}
+    .pill:before{content:"";width:8px;height:8px;border-radius:50%;background:#8793a2}
+    .pill.on{color:#a92532;background:#fff2f2;border-color:#f1c7c7}.pill.on:before{background:#d42c3c}
+    .video-box{position:relative;display:grid;place-items:center;background:#17212e;border-radius:12px;overflow:hidden;aspect-ratio:4/3;min-height:160px}
+    video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111b27;display:block}
+    .placeholder{z-index:1;position:relative;text-align:center;color:#c7d0da;padding:16px}
+    .placeholder b{display:block;color:#edf2f6;font-size:15px;margin-top:8px}
+    .preview-info{margin:13px 0 4px;color:var(--muted);font-size:13px}
+    #status{border-radius:10px;background:#f5f7f9;border:1px solid var(--line);padding:10px 12px;color:var(--muted);font-size:13px;margin-top:16px;overflow-wrap:anywhere}
+    #status.error{color:#972530;background:#fff2f2;border-color:#f3cbcc}
+    .stop{width:100%;margin-top:12px}.time{font-variant-numeric:tabular-nums;font-size:12px;font-weight:650;color:var(--muted)}
+    .live-bar{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:16px;background:#771b27;color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #771b2725;font-weight:700}
+    .live-bar button{background:#fff;color:#771b27;flex:none}
+    body.live-active .wrap{padding-bottom:115px}
+    [hidden]{display:none!important}
+    footer{color:var(--muted);font-size:12px;padding:20px 0 0}
+    @media(max-width:740px){.wrap{padding:16px 14px 32px}header{margin-bottom:24px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:16px}.video-box{aspect-ratio:16/10}.roles{margin-bottom:14px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <img src="icons/icon-192.png" alt="Logo SMA Abu Hurairah">
+      <div><strong>SISFO SMA AHIS</strong><span>Bantuan Live</span></div>
+      <a href="./index.html">Kembali ke SISFO</a>
+    </header>
+    <h1>Bantuan Live</h1>
+    <p class="intro">Sambungkan dua perangkat melalui kode sesi. Bagikan video secara langsung hanya kepada penerima yang Anda percayai.</p>
+    <div class="notice"><span aria-hidden="true">●</span><span>Kamera hanya menyala setelah pemilik perangkat menekan <strong>Mulai berbagi kamera</strong>. Tanpa audio, tanpa rekaman, tanpa akses lokasi.</span></div>
+    <div class="grid">
+      <section class="card" aria-labelledby="sessionTitle">
+        <h2 id="sessionTitle">Sesi bantuan</h2>
+        <p class="muted">Pilih peran pada masing-masing perangkat.</p>
+        <div class="roles" aria-label="Peran">
+          <button class="secondary" type="button" id="viewerRole" aria-pressed="true">Penerima video</button>
+          <button class="secondary" type="button" id="senderRole" aria-pressed="false">Berbagi kamera</button>
+        </div>
+        <div id="viewerPanel">
+          <p class="muted">Buat permintaan, kirim kode kepada pengguna melalui percakapan pribadi, lalu tempel kode balasan dari pengguna.</p>
+          <button id="create" type="button" class="primary">Buat permintaan sesi</button>
+          <div id="offerStage" class="stage" hidden>
+            <label for="offerOut">Kode permintaan</label>
+            <textarea id="offerOut" readonly spellcheck="false" autocomplete="off"></textarea>
+            <div class="row"><button id="copyOffer" type="button" class="secondary">Salin kode</button></div>
+            <label for="answerIn">Kode balasan dari pengguna</label>
+            <textarea id="answerIn" spellcheck="false" autocomplete="off" placeholder="Tempel kode balasan di sini"></textarea>
+            <button id="connect" type="button" class="primary">Hubungkan sesi</button>
+          </div>
+        </div>
+        <div id="senderPanel" hidden>
+          <p class="muted">Pastikan permintaan berasal dari orang yang Anda kenal. Kamera masih mati saat kode dipasangkan.</p>
+          <label for="offerIn">Kode permintaan dari penerima</label>
+          <textarea id="offerIn" spellcheck="false" autocomplete="off" placeholder="Tempel kode permintaan di sini"></textarea>
+          <button id="accept" type="button" class="primary">Terima permintaan sesi</button>
+          <div id="answerStage" class="stage" hidden>
+            <label for="answerOut">Kode balasan</label>
+            <textarea id="answerOut" readonly spellcheck="false" autocomplete="off"></textarea>
+            <div class="row"><button id="copyAnswer" class="secondary" type="button">Salin kode balasan</button></div>
+            <p class="muted small">Kirim kode ini kepada penerima, lalu kembali ke halaman ini untuk memulai video.</p>
+            <label class="agree"><input type="checkbox" id="consent"><span>Saya mengenal penerima dan setuju membagikan video saat ini. Saya dapat menghentikan kamera kapan saja.</span></label>
+            <button id="share" class="green" type="button" disabled>Mulai berbagi kamera</button>
+          </div>
+        </div>
+        <div id="status" role="status" aria-live="polite">Belum ada sesi aktif.</div>
+      </section>
+      <section class="card" aria-labelledby="previewTitle">
+        <div class="statusrow">
+          <h2 id="previewTitle">Preview video</h2>
+          <div id="indicator" class="pill">Kamera mati</div>
+        </div>
+        <div class="video-box">
+          <video id="video" autoplay playsinline muted hidden></video>
+          <div class="placeholder" id="placeholder"><b>Belum ada video</b>Video muncul setelah pengguna mulai berbagi.</div>
+        </div>
+        <p class="preview-info" id="previewInfo">Video langsung, tidak direkam oleh halaman ini.</p>
+        <div class="row"><span class="time" id="sessionCode"></span><span class="time" id="timer"></span></div>
+        <button id="play" class="secondary" type="button" hidden>Putar preview</button>
+        <button id="stop" class="danger stop" type="button" disabled>Akhiri sesi</button>
+      </section>
+    </div>
+    <footer>Kode hanya berlaku untuk satu sesi, maksimal 10 menit. Jangan bagikan kepada pihak yang tidak berkepentingan. Sesi memerlukan koneksi internet dan dapat berhenti jika jaringan berubah atau halaman ditutup.</footer>
+  </main>
+  <div class="live-bar" id="liveBar" hidden><span>● Kamera Anda sedang aktif</span><button id="quickStop" type="button">Hentikan kamera</button></div>
+  <script src="bantuan-live.js"></script>
+</body>
+</html>
